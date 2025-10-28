@@ -6,7 +6,7 @@
   const answer = document.getElementById('answer')
 
   example.addEventListener("click", function () {
-    fetch('https://jsonplaceholder.typicode.com/posts')
+    fetch('https://my-json-server.typicode.com/lukasz04prz/2_3/posts')
       .then(response => response.json())
       .then(array => {
         console.log(array)
@@ -23,7 +23,18 @@
   })
 
   cw3.addEventListener("click", function () {
-    //TODO
+    fetch('https://my-json-server.typicode.com/lukasz04prz/2_3/posts')
+    .then(response => response.json())
+    .then(array => {
+      console.log(array)
+      answer.innerHTML += JSON.stringify(array);
+    })
+    fetch('https://my-json-server.typicode.com/lukasz04prz/2_3/comments')
+    .then(response => response.json())
+    .then(array => {
+      console.log(array)
+      answer.innerHTML += JSON.stringify(array);
+    })
   })
 
 })();
